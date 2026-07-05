@@ -27,7 +27,7 @@ pip install -r requirements.txt
 # 4. Dale permiso de ejecución al binario
 chmod +x model.eim
 
-# 5. Corré la app
+# 5. Ejecuta la app
 streamlit run app.py
 ```
 

@@ -3,3 +3,4 @@ edge_impulse_linux
 numpy
 pandas
 plotly
+streamlit-option-menu
