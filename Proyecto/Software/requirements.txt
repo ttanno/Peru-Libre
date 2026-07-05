@@ -1,0 +1,5 @@
+streamlit
+edge_impulse_linux
+numpy
+pandas
+plotly
