@@ -1,5 +1,6 @@
 streamlit
 edge_impulse_linux
+pyaudio
 numpy
 pandas
 plotly
