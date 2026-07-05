@@ -96,7 +96,7 @@ def parse_bitalino_txt(raw_bytes: bytes):
     return df, analog_cols, sampling_rate
 
 
-uploaded = st.file_uploader("Subí el archivo .txt exportado por BITalino (OpenSignals)", type=["txt", "csv"])
+uploaded = st.file_uploader("Sube el archivo .txt exportado por BITalino (OpenSignals)", type=["txt", "csv"])
 
 if uploaded is not None:
     df, analog_cols, detected_rate = parse_bitalino_txt(uploaded.getvalue())
@@ -114,12 +114,6 @@ if uploaded is not None:
 
     col = st.selectbox("¿Qué columna es la señal EMG?", analog_cols)
 
-    convert_mv = st.checkbox(
-        "Convertir de ADC crudo a mV (fórmula BITalino EMG, resolución 10 bits)",
-        value=False,
-        help="Activalo solo si tu modelo fue entrenado con la señal en mV y no con el valor crudo del ADC.",
-    )
-
     stride = st.slider(
         "Paso entre ventanas (muestras)",
         min_value=int(WINDOW_SIZE * 0.1),
@@ -131,13 +125,6 @@ if uploaded is not None:
 
     if st.button("Clasificar señal"):
         signal = df[col].astype(float).to_numpy()
-
-        if convert_mv:
-            # EMG(mV) = ((ADC / 2^n - 1/2) * VCC / gain) * 1000 ; n=10 bits, VCC=3.3V, gain=1009 (BITalino EMG)
-            n_bits = 10
-            vcc = 3.3
-            gain = 1009
-            signal = ((signal / (2 ** n_bits) - 0.5) * vcc / gain) * 1000
 
         n_windows = max(0, (len(signal) - WINDOW_SIZE) // stride + 1)
 
@@ -194,7 +181,7 @@ if uploaded is not None:
 
             fig.update_layout(
                 xaxis_title="Tiempo (s)",
-                yaxis_title="Valor" + (" (mV)" if convert_mv else " (ADC crudo)"),
+                yaxis_title="Valor (ADC crudo)",
                 height=380,
                 margin=dict(l=10, r=10, t=10, b=10),
                 showlegend=False,
@@ -247,4 +234,4 @@ if uploaded is not None:
             with st.expander("📋 Ver tabla de resultados por ventana"):
                 st.dataframe(results_df, use_container_width=True)
 else:
-    st.info("Subí un archivo .txt de BITalino para clasificar la señal EMG.")
+    st.info("Sube un archivo .txt de BITalino para clasificar la señal EMG.")
